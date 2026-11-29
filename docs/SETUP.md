@@ -57,7 +57,7 @@ Both Darwin hosts get the shared Homebrew casks from `modules/config/darwin.nix`
 discord, spotify, obs, calibre, anki, audacity, blender, krita, reaper,
 rustdesk, tinycast, shortcat, linearmouse, orion, karabiner-elements, iina,
 plover, utm, espanso, obsidian, claude, chatgpt, vorssaint. App Store:
-Amphetamine, ProDrafts, Bitwarden, uBlock Origin Lite, Save to Raindrop.io,
+ProDrafts, Bitwarden, uBlock Origin Lite, Save to Raindrop.io,
 SingleFile for Safari, Kagi for Safari, Userscripts, Kitty Progress Bar, and
 Hover for Safari.
 | **installer** | installer | -- | Live ISO, KDE Plasma 6 + Calamares, autologin as `nano`, flake embedded at `/etc/nixos-config` |
