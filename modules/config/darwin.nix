@@ -52,7 +52,6 @@ delib.module {
           "vorssaint"
         ];
         masApps = {
-          "Amphetamine" = 937984704;
           "ProDrafts" = 1545810067;
 
           # Free Safari extensions; enable and grant website access in Safari Settings.
