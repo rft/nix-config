@@ -4,7 +4,7 @@ Guidelines for AI agents working in this nix-config repository.
 
 ## Repository structure
 
-- **`flake.nix`** — Flake definition with 17 inputs (nixpkgs 26.05, home-manager, denix, nix-darwin, nixos-wsl, disko, deploy-rs, etc.)
+- **`flake.nix`** — Flake definition with 18 inputs (nixpkgs 26.05, home-manager, denix, nix-darwin, nixos-wsl, disko, deploy-rs, etc.)
 - **`hosts/`** — 11 host configs using `delib.host` (NixOS desktops: cottonwood, redwood, sequoia, myrtle, maple; NixOS servers: bristlecone, juniper (VPS); WSL: mistletoe; Darwin: lemon, pineapple; installer)
 - **`modules/`** — Shared modules using `delib.module` with `singleEnableOption` pattern, organized by category (config, core, desktop, applications, applications-home, programming, terminal, editors, fonts, services, security)
 - **`config/`** — Static app config files (niri, kando, espanso)

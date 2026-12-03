@@ -139,7 +139,7 @@ rectangle "modules/ — delib.module" as mods #FFE0B2 {
   }
 
   package "applications" as appMod {
-    component "base, creative\nengineering, archiving\ngaming\nhelium, kando, kdenlive" as appAll
+    component "base, creative\nengineering, archiving\ngaming\nhelium, kando" as appAll
   }
 
   package "programming" as progMod {

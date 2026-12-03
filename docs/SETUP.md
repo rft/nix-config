@@ -19,7 +19,7 @@ modules/                Shared modules (delib.module)
   core/                 Always-on system packages and xonsh
   desktop/              Desktop environment (noctalia, niri, rofi, login, gtk, qt, wallpaper; nehir/paneru on macOS)
   applications/         NixOS-level GUI apps (creative, engineering, archiving, gaming)
-  applications-home/    Home Manager GUI app configs (helium, kando, kdenlive)
+  applications-home/    Home Manager GUI app configs (helium, kando)
   programming/          Development tools (analysis, cloud)
   services/             Self-hosted services (see [SERVICES.md](SERVICES.md))
   security/             nix-mineral hardening

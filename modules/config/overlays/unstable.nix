@@ -21,6 +21,10 @@ delib.overlayModule {
         _9router
         herdr
         opencode
+        photocraft
+        vectorcraft
+        filmcraft
+        soundcraft
         ;
     })
   ];

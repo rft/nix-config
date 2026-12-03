@@ -148,7 +148,7 @@ for the full reference.
 | **Core** | `modules/core/` | 60+ system packages, Neovim (nixcat-nvim), Podman, SSH, xonsh shell (always active) |
 | **Desktop** | `modules/desktop/` | Noctalia shell, Niri compositor, Rofi, greetd login, GTK/Qt theming, animated wallpaper; Nehir/Paneru on macOS |
 | **Applications** | `modules/applications/` | GUI apps: base, creative, engineering, archiving, gaming |
-| **Applications (HM)** | `modules/applications-home/` | Helium browser, Kando, KDEnlive configs |
+| **Applications (HM)** | `modules/applications-home/` | Helium browser and Kando configs |
 | **Programming** | `modules/programming/` | Dev tools, Python, Node.js, analysis, cloud |
 | **Services** | `modules/services/` | Self-hosted: jellyfin, home-assistant, mosquitto, zigbee2mqtt, paperless (+ samba/sftp scanner ingest), changedetection.io, karakeep, actual, 9router, hermes-agent, borgmatic |
 | **Security** | `modules/security/` | nix-mineral hardening (bristlecone, juniper) |

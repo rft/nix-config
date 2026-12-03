@@ -18,16 +18,26 @@ delib.module {
       aseprite
       blender
       blender-mcp
-      kdePackages.kdenlive
+      filmcraft
       krita
+      photocraft
       reaper
+      soundcraft
+      vectorcraft
     ];
   };
 
   darwin.ifEnabled.homebrew.casks = [
     "blender"
+    "effectcraft"
+    "filmcraft"
     "krita"
+    "materialcraft"
+    "photocraft"
     "reaper"
+    "soundcraft"
+    "texturecraft"
+    "vectorcraft"
   ];
 
   # Blender only loads the MCP add-on from its per-version extensions dir; link

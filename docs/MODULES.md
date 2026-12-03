@@ -222,7 +222,7 @@ GUI applications installed at the NixOS level. Gated by `applications.enable`.
 - **Path:** `modules/applications/creative.nix`
 - **Name:** `applications.creative`
 - **Enable option:** `myconfig.applications.creative.enable` (default: `false`)
-- **Description:** Creative tools: aseprite, blender (plus the Blender Lab MCP server and add-on), kdenlive, krita, reaper. Darwin: Homebrew casks for blender, krita and reaper.
+- **Description:** Creative tools: aseprite, blender (plus the Blender Lab MCP server and add-on), krita, reaper, and the ArtCraft suite — photocraft, vectorcraft, filmcraft and soundcraft (from unstable). effectcraft, texturecraft and materialcraft are Darwin-only until they land in nixpkgs. Darwin: Homebrew casks for blender, krita, reaper and all seven ArtCraft apps (photocraft, vectorcraft, filmcraft, effectcraft, texturecraft, materialcraft, soundcraft).
 - **Default behavior:** Auto-enables when `myconfig.applications.enable` is true. Can be explicitly disabled per-host (e.g., myrtle sets `false`).
 - **Dependencies:** `applications`.
 
@@ -272,15 +272,6 @@ GUI application configs managed through Home Manager. Located in `modules/applic
 - **Name:** `applications.kando`
 - **Enable option:** `myconfig.applications.kando.enable` (default: `false`)
 - **Description:** Installs Kando radial menu and creates a systemd user service to run it in the background. Writes a declarative `menus.json` config with application launchers, Rofi integration, and session controls.
-- **Default behavior:** Auto-enables when `myconfig.applications.enable` is true.
-- **Dependencies:** `applications`.
-
-### applications.kdenlive
-
-- **Path:** `modules/applications-home/kdenlive.nix`
-- **Name:** `applications.kdenlive`
-- **Enable option:** `myconfig.applications.kdenlive.enable` (default: `false`)
-- **Description:** Fetches and installs custom KDEnlive keyboard shortcuts from an external source.
 - **Default behavior:** Auto-enables when `myconfig.applications.enable` is true.
 - **Dependencies:** `applications`.
 
