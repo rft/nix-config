@@ -6,10 +6,12 @@
 }:
 let
   sharedPackages = with pkgs; [
+    age # passage only wraps age internally; this puts age-keygen on PATH
     aria2
     ffmpeg-headless
     pandoc
     pass
+    passage
     rink
     syncthing
     tio
