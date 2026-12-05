@@ -376,6 +376,15 @@ Shell and terminal emulator configuration. Enabled by default (`singleEnableOpti
 - **Default behavior:** Enabled on workstations; off on servers and the installer ISO.
 - **Dependencies:** `passage` store entries `email/icloud` (app-specific password) and `email/icloud-user` (login address).
 
+### terminal.even-terminal
+
+- **Path:** `modules/terminal/even-terminal.nix`
+- **Name:** `terminal.even-terminal`
+- **Enable option:** `myconfig.terminal.even-terminal.enable` (default: follows `core.workstation`)
+- **Description:** Installs [Even Terminal](https://www.evenrealities.com/terminal) (`packages/even-terminal`, packaged from the npm release), the host for Even Realities G2 Terminal Mode, which streams local coding-agent sessions (Claude, Codex, OpenCode, …) to the glasses through the Even app. On Linux the wrapper sets `EVEN_TERMINAL_CLAUDE_CODE_EXECUTABLE` to the nixpkgs `claude`, because the Agent SDK's bundled binary cannot run on NixOS. On NixOS it opens TCP 3456 (the default LAN-mode port) so the phone can reach it. Run `even-terminal` once to finish the setup wizard (`~/.even-terminal/config.json`), then scan the QR code it prints in the Even app (Settings → Terminal Mode).
+- **Default behavior:** Enabled on workstations; also enabled on bristlecone. Off on other servers and the installer ISO.
+- **Dependencies:** None.
+
 ### terminal.kitty
 
 - **Path:** `modules/terminal/kitty.nix`
