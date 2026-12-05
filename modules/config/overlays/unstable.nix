@@ -20,6 +20,7 @@ delib.overlayModule {
         handy
         _9router
         herdr
+        himalaya
         opencode
         photocraft
         vectorcraft

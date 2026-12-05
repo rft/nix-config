@@ -372,9 +372,9 @@ Shell and terminal emulator configuration. Enabled by default (`singleEnableOpti
 - **Path:** `modules/terminal/himalaya.nix`
 - **Name:** `terminal.himalaya`
 - **Enable option:** `myconfig.terminal.himalaya.enable` (default: follows `core.workstation`)
-- **Description:** Configures the Himalaya CLI email client with an iCloud Mail account (`imap.mail.me.com` / `smtp.mail.me.com`) sending as `constants.useremail` (an iCloud+ custom domain). The app-specific password is read at runtime with `passage show email/icloud`.
+- **Description:** Installs the Himalaya CLI email client (v2, from unstable) and writes `~/.config/himalaya/config.toml` with an iCloud Mail account (`imap.mail.me.com` / `smtp.mail.me.com`) sending as `constants.useremail` (an iCloud+ custom domain). The IMAP/SMTP login is the account's primary @icloud.com address (iCloud rejects the custom-domain address as a login); it is kept out of the repo in `passage` as `email/icloud-user`, and a wrapper around `himalaya` exports it as `HIMALAYA_ICLOUD_USER`, which the config's `username` expands. The app-specific password is read at runtime with `passage show email/icloud`. The config is generated directly rather than through `programs.himalaya`, because home-manager release-26.05 still emits the v1 schema; switch back on release-26.11.
 - **Default behavior:** Enabled on workstations; off on servers and the installer ISO.
-- **Dependencies:** `passage` store entry `email/icloud`.
+- **Dependencies:** `passage` store entries `email/icloud` (app-specific password) and `email/icloud-user` (login address).
 
 ### terminal.kitty
 
