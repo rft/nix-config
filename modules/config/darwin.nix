@@ -28,6 +28,9 @@ delib.module {
       homebrew = {
         enable = lib.mkDefault true;
         onActivation.cleanup = lib.mkDefault "zap";
+        # Refresh the cask index before `brew bundle`, otherwise newly added
+        # casks fail with "No Cask with this name exists".
+        onActivation.autoUpdate = lib.mkDefault true;
         brews = [ "mas" ];
         # Baseline for every Mac. Casks that mirror a feature module live in
         # that module's darwin.ifEnabled block (applications,
