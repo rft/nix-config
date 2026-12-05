@@ -61,7 +61,6 @@ delib.module {
           # Bitwarden's Safari extension requires the Mac App Store desktop app.
           "Bitwarden" = 1352778147;
           "uBlock Origin Lite" = 6745342698;
-          "Save to Raindrop.io" = 1549370672;
           "SingleFile for Safari" = 6444322545;
           "Kagi for Safari" = 1622835804;
           "Userscripts" = 1463298887;
