@@ -367,6 +367,15 @@ Shell and terminal emulator configuration. Enabled by default (`singleEnableOpti
 - **Default behavior:** Enabled by default for all hosts.
 - **Dependencies:** None.
 
+### terminal.himalaya
+
+- **Path:** `modules/terminal/himalaya.nix`
+- **Name:** `terminal.himalaya`
+- **Enable option:** `myconfig.terminal.himalaya.enable` (default: follows `core.workstation`)
+- **Description:** Configures the Himalaya CLI email client with an iCloud Mail account (`imap.mail.me.com` / `smtp.mail.me.com`) sending as `constants.useremail` (an iCloud+ custom domain). The app-specific password is read at runtime with `passage show email/icloud`.
+- **Default behavior:** Enabled on workstations; off on servers and the installer ISO.
+- **Dependencies:** `passage` store entry `email/icloud`.
+
 ### terminal.kitty
 
 - **Path:** `modules/terminal/kitty.nix`
