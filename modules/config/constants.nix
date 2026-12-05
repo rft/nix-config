@@ -17,6 +17,7 @@ delib.module {
         mistletoe = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDb5hlXcgRK/sajT0XWYIKsSDzvXfmi6YzxsMaUpjptp nano@mistletoe";
         sequoia = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL84feIk/JC1zaviRSG8bfQwzGJcr2E6tY5YWgQ1xrWn nano@sequoia";
         maple = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINeIX0ug1OGfCINmZ8xStQiBQx5OfDR8yHIxrIx3p+CF nano@maple";
+        pineapple = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN6oz8kX8AJWJiAX6is4ecddLnYNtHKns6/fobomNie7 nano@pineapple";
         apricot = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPSukwU8rcKcUTi0H0Gxx+WO6yliiIAZvfJY2sw6kT90 apricot (iPad mini, Termius)";
       };
     };
