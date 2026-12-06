@@ -49,6 +49,13 @@
       flake = false;
     };
 
+    # Matt Pocock's agent skills, linked into ~/.agents/skills and ~/.claude/skills by
+    # modules/programming/agent-skills.nix. Pinned so the weekly lock PR bumps them.
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

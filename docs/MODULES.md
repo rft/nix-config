@@ -308,6 +308,15 @@ Development tools. Gated by `programs.programming.enable`.
 - **Default behavior:** Does NOT auto-enable with `programs.programming`. Must be explicitly enabled per-host (e.g., mistletoe).
 - **Dependencies:** None (no auto-enable from parent).
 
+### programs.programming.agent-skills
+
+- **Path:** `modules/programming/agent-skills.nix`
+- **Name:** `programs.programming.agent-skills`
+- **Enable option:** `myconfig.programs.programming.agent-skills.enable` (default: `false`)
+- **Description:** Links Matt Pocock's agent skills (flake input `mattpocock-skills`, the list from upstream's `.claude-plugin/plugin.json`) per skill into `~/.agents/skills` (Codex, OpenCode, oh-my-pi) and `~/.claude/skills` (Claude Code), via home-manager. Updated by the weekly `flake.lock` PR. Don't also install the `mattpocock-skills` Claude Code plugin, or each skill appears twice.
+- **Default behavior:** Auto-enables when `myconfig.programs.programming.enable` is true.
+- **Dependencies:** `programs.programming`.
+
 ---
 
 ## Services
