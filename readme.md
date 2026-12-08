@@ -40,9 +40,9 @@ The same palette is applied across the desktop, terminal, editors, and browser.
 ### macOS
 
 lemon runs the same Neovim, Yazi, kitty, and Starship setup through
-nix-darwin and home-manager, tiled by Nehir.
+nix-darwin and home-manager, tiled by OmniWM.
 
-![Nehir on macOS with Neovim, fastfetch, and Yazi](docs/screenshots/macos/desktop.png)
+![macOS desktop with Neovim, fastfetch, and Yazi](docs/screenshots/macos/desktop.png)
 
 | Neovim | Yazi |
 |--------|------|
@@ -93,7 +93,7 @@ shown here in zellij inside Windows Terminal.
 | **myrtle** | desktop | VMware guest, archiving-focused |
 | **maple** | desktop | Creative + engineering, bare metal |
 | **mistletoe** | wsl | Programming + analysis + cloud |
-| **lemon** | darwin | Apple Silicon Mac with Homebrew casks and the Nehir tiling WM |
+| **lemon** | darwin | Apple Silicon Mac with Homebrew casks and the OmniWM scrolling tiling WM |
 | **pineapple** | darwin | Apple Silicon Mac with Homebrew casks |
 | **installer** | installer | Live ISO with KDE Plasma 6 + Calamares |
 
@@ -146,7 +146,7 @@ for the full reference.
 |----------|------|-------------|
 | **Config** | `modules/config/` | Infrastructure: constants, user account, overlays (always active) |
 | **Core** | `modules/core/` | 60+ system packages, Neovim (nixcat-nvim), Podman, SSH, xonsh shell (always active) |
-| **Desktop** | `modules/desktop/` | Noctalia shell, Niri compositor, Rofi, greetd login, GTK/Qt theming, animated wallpaper; Nehir/Paneru on macOS |
+| **Desktop** | `modules/desktop/` | Noctalia shell, Niri compositor, Rofi, greetd login, GTK/Qt theming, animated wallpaper; OmniWM/Paneru on macOS |
 | **Applications** | `modules/applications/` | GUI apps: base, creative, engineering, archiving, gaming |
 | **Applications (HM)** | `modules/applications-home/` | Helium browser and Kando configs |
 | **Programming** | `modules/programming/` | Dev tools, Python, Node.js, analysis, cloud |

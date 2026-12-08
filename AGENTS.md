@@ -138,7 +138,7 @@ delib.host {
 - This repo targets NixOS (x86_64-linux), Darwin (aarch64-darwin), and WSL.
 - When editing a module, check whether it uses `nixos.*`, `darwin.*`, or both — ensure changes work on all applicable platforms.
 - Darwin uses Homebrew casks for GUI apps. The baseline list is in `modules/config/darwin.nix`; a cask that mirrors a feature module goes in that module's `darwin.ifEnabled` so it follows the toggle. Removing a cask from a host uninstalls and zaps it (`onActivation.cleanup = "zap"`). NixOS installs GUI apps via `environment.systemPackages`.
-- lemon uses Nehir (Homebrew cask, `desktop.nehir`) for tiling; the `desktop.paneru` module remains but is unused. NixOS desktops use `niri` (Wayland).
+- lemon uses OmniWM (Homebrew cask, `desktop.omniwm`) in its scrolling Niri-style layout; the `desktop.paneru` module remains but is unused. NixOS desktops use `niri` (Wayland).
 
 ## Naming conventions
 

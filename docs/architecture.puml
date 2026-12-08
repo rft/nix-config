@@ -110,7 +110,7 @@ rectangle "modules/ — delib.module" as mods #FFE0B2 {
     | terminal | all | all | all | all | all | all | all | all | all | all |
     | workstation, editors |  -  |  -  | Y | Y | Y | Y | Y | Y | Y | Y |
     | desktop |  -  |  -  | Y | Y | Y | Y | Y |  -  |  -  |  -  |
-    | desktop.nehir |  -  |  -  |  -  |  -  |  -  |  -  |  -  |  -  | Y |  -  |
+    | desktop.omniwm |  -  |  -  |  -  |  -  |  -  |  -  |  -  |  -  | Y |  -  |
     | applications |  -  |  -  | Y | Y | Y | Y | Y |  -  | Y | Y |
     | programming |  -  |  -  | Y | Y | Y |  -  | Y | Y | Y | Y |
     | fonts |  -  |  -  | Y | Y | Y | Y | Y |  -  | Y | Y |
@@ -135,7 +135,7 @@ rectangle "modules/ — delib.module" as mods #FFE0B2 {
   }
 
   package "desktop" as deskMod {
-    component "noctalia, niri\nrofi, greetd\ngtk, qt, wallpaper\nnehir, paneru (macOS)" as deskAll
+    component "noctalia, niri\nrofi, greetd\ngtk, qt, wallpaper\nomniwm, paneru (macOS)" as deskAll
   }
 
   package "applications" as appMod {

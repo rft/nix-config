@@ -35,7 +35,7 @@ delib.module {
         # Baseline for every Mac. Casks that mirror a feature module live in
         # that module's darwin.ifEnabled block (applications,
         # applications.creative, applications.gaming, terminal.kitty,
-        # desktop.nehir) so they follow its toggle.
+        # desktop.omniwm) so they follow its toggle.
         casks = [
           # In homebrew/cask; the abue-ammar/tinycast tap now only carries
           # the Intel/universal build and redirects `tinycast` here.

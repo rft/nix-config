@@ -116,7 +116,7 @@ Desktop environment modules. The top-level `desktop` module gates all sub-module
 - **Name:** `desktop.paneru`
 - **Enable option:** `myconfig.desktop.paneru.enable` (default: `false`)
 - **Description:** Installs and configures paneru, a sliding tiling window manager for macOS. Manages windows on an infinite horizontal strip — opening new windows never resizes existing ones. Configured via Home Manager with a launchd agent for automatic startup.
-- **Default behavior:** Does NOT auto-enable with `desktop`. Must be explicitly enabled per-host (currently enabled on none — lemon moved to `desktop.nehir`). Darwin only.
+- **Default behavior:** Does NOT auto-enable with `desktop`. Must be explicitly enabled per-host (currently enabled on none — lemon uses `desktop.omniwm`). Darwin only.
 - **Dependencies:** `paneru` flake input.
 - **Keybindings:**
 
@@ -139,14 +139,14 @@ Desktop environment modules. The top-level `desktop` module gates all sub-module
 | Unstack | `Alt + [` |
 | Quit | `Ctrl + Alt + Q` |
 
-### desktop.nehir
+### desktop.omniwm
 
-- **Path:** `modules/desktop/nehir.nix`
-- **Name:** `desktop.nehir`
-- **Enable option:** `myconfig.desktop.nehir.enable` (default: `false`)
-- **Description:** Installs [Nehir](https://github.com/guria/nehir), a macOS scrolling tiling window manager built on Niri's column model, from the `guria/tap/nehir@rc` Homebrew cask (pinned to the release-candidate cask until 0.6.0 ships stable, to avoid windows being stranded off-screen after lid-open wake). Starts it at login via a launchd user agent.
-- **Default behavior:** Does NOT auto-enable with `desktop`. Must be explicitly enabled per-host (lemon). Darwin only.
-- **Dependencies:** Homebrew (`modules/config/darwin.nix`). lemon disables the macOS `⌥⌘Space` Finder-search shortcut so Nehir's command palette can use it.
+- **Path:** `modules/desktop/omniwm.nix`
+- **Name:** `desktop.omniwm`
+- **Enable option:** `myconfig.desktop.omniwm.enable` (default: `false`)
+- **Description:** Installs [OmniWM](https://omniwm.app/), a macOS tiling window manager with a Niri-style scrolling column layout, from the `omniwm` cask in homebrew/cask (the app self-updates). Starts it at login via a launchd user agent that only restarts it after a crash. Settings are not managed by Nix: OmniWM (0.9+) owns `~/.config/omniwm/settings.luau`, whose defaults already use the scrolling `niri` layout on every workspace. Don't drop an old `settings.toml` there — OmniWM tries to convert it on launch, and a failed conversion leaves it on defaults with "Settings writes blocked".
+- **Default behavior:** Does NOT auto-enable with `desktop`. Must be explicitly enabled per-host (lemon). Darwin only, macOS 26+.
+- **Dependencies:** Homebrew (`modules/config/darwin.nix`).
 
 ### desktop.login
 

@@ -76,18 +76,36 @@ delib.host {
     ];
     system.defaults.dock.autohide = true;
 
-    # Free up ⌥⌘Space for nehir's command palette by disabling macOS's
-    # built-in "Show Finder search window" Spotlight shortcut (symbolic
-    # hotkey 65). Takes effect after a logout.
-    system.defaults.CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys."65".enabled =
-      false;
+    # Symbolic hotkeys (System Settings → Keyboard → Keyboard Shortcuts).
+    # Take effect after a logout. Key params are (ASCII, keycode, modifiers);
+    # Space is (32, 49), Control+Option is 262144 + 524288.
+    system.defaults.CustomUserPreferences."com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+      # Spotlight moves from ⌘Space to ⌃⌥Space, swapping with OmniWM's
+      # command palette (rebound to ⌘Space in OmniWM's own settings.luau).
+      "64" = {
+        enabled = true;
+        value = {
+          parameters = [
+            32
+            49
+            786432
+          ];
+          type = "standard";
+        };
+      };
+      # "Show Finder search window" (⌥⌘Space): off, keeps the chord free.
+      "65".enabled = false;
+      # "Select next source in Input menu" defaults to ⌃⌥Space and would
+      # fire alongside Spotlight; lemon only has the U.S. layout anyway.
+      "61".enabled = false;
+    };
   };
 
   myconfig = {
     constants.username = "astro";
 
     applications.enable = true;
-    desktop.nehir.enable = true;
+    desktop.omniwm.enable = true;
     programs.programming.enable = true;
     programs.programming.cloud.enable = true;
     fonts.enable = true;

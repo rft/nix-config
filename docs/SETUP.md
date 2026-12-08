@@ -17,7 +17,7 @@ hosts/                  Per-host configurations (delib.host)
 modules/                Shared modules (delib.module)
   config/               Infrastructure (constants, user, overlays)
   core/                 Always-on system packages and xonsh
-  desktop/              Desktop environment (noctalia, niri, rofi, login, gtk, qt, wallpaper; nehir/paneru on macOS)
+  desktop/              Desktop environment (noctalia, niri, rofi, login, gtk, qt, wallpaper; omniwm/paneru on macOS)
   applications/         NixOS-level GUI apps (creative, engineering, archiving, gaming)
   applications-home/    Home Manager GUI app configs (helium, kando)
   programming/          Development tools (analysis, cloud)
@@ -50,7 +50,7 @@ extensions apply (host types: `desktop`, `server`, `wsl`, `installer`, `darwin`)
 | **myrtle** | desktop | America/Phoenix | VMware guest, archiving enabled, creative/engineering/programming disabled |
 | **maple** | desktop | America/Phoenix | Same modules as sequoia (creative + engineering + programming) on bare metal, GRUB+EFI |
 | **mistletoe** | wsl | -- | WSL host, programming + analysis + cloud, nix-ld enabled |
-| **lemon** | darwin | -- | Apple Silicon Mac (aarch64-darwin), Touch ID sudo, Nehir tiling WM, Karabiner Caps Lock → Esc/Ctrl. Shared Homebrew casks + topnotch, handy, cotabby |
+| **lemon** | darwin | -- | Apple Silicon Mac (aarch64-darwin), Touch ID sudo, OmniWM tiling WM, Karabiner Caps Lock → Esc/Ctrl. Shared Homebrew casks + topnotch, handy, cotabby |
 | **pineapple** | darwin | -- | Apple Silicon Mac (aarch64-darwin), Touch ID sudo, Nix GC disabled. Shared Homebrew casks + google-chrome |
 
 Both Darwin hosts get the shared Homebrew casks from `modules/config/darwin.nix`:
@@ -71,7 +71,7 @@ Hover for Safari.
 | applications.creative | -- | -- | auto | yes | yes | no | yes | -- | auto | auto | -- |
 | applications.engineering | -- | -- | auto | yes | yes | no | yes | -- | auto | auto | -- |
 | applications.archiving | -- | -- | -- | -- | -- | yes | -- | -- | -- | -- | -- |
-| desktop.nehir | -- | -- | -- | -- | -- | -- | -- | -- | yes | -- | -- |
+| desktop.omniwm | -- | -- | -- | -- | -- | -- | -- | -- | yes | -- | -- |
 | programs.programming | -- | -- | yes | yes | yes | no | yes | yes | yes | yes | -- |
 | programs.programming.analysis | -- | -- | auto | auto | auto | -- | auto | yes | auto | auto | -- |
 | programs.programming.cloud | -- | -- | -- | -- | -- | -- | -- | yes | yes | yes | -- |
@@ -840,7 +840,7 @@ to a new NixOS release means changing those three. Most other inputs follow
 | hermes-official-plugins | Nous Research's official Hermes plugins (`flake = false`); source of the gateway's Home Assistant plugin |
 | nix-vscode-extensions | VSCode marketplace extensions |
 | nixos-wsl | NixOS on WSL support |
-| paneru | macOS tiling window manager (module kept; lemon now uses Nehir via Homebrew) |
+| paneru | macOS tiling window manager (module kept; lemon now uses OmniWM via Homebrew) |
 | helium | Helium browser |
 | quickshell | Quickshell (available as input) |
 | nix-mineral | Opt-in system hardening |
