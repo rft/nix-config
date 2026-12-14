@@ -1,6 +1,8 @@
 {
   delib,
   inputs,
+  lib,
+  pkgs,
   ...
 }:
 delib.module {
@@ -36,14 +38,16 @@ delib.module {
           system = {
             lock-root = true;
             minimize-swapping = true;
-            secure-chrony = true;
           };
           misc = { };
           network = {
-            bluetooth-kmodules = true;
             tcp-window-scaling = true;
           };
         };
+
+        # Keep bluetooth kernel modules loadable (formerly
+        # extras.network.bluetooth-kmodules = true; the new option is inverted).
+        kernel-modules.disable.bluetooth-related = false;
 
         # oh-my-pi (modules/core) embeds its napi natives in the
         # `bun build --compile` binary and extracts them to
@@ -60,6 +64,53 @@ delib.module {
             exec = true;
           };
         };
+      };
+
+      # Chrony with NTS, ported from nix-mineral's deprecated
+      # extras.system.secure-chrony (config from GrapheneOS infrastructure,
+      # rev 1f4d731, etc/chrony.conf).
+      services.timesyncd.enable = lib.mkDefault false;
+      services.chrony = {
+        enable = lib.mkDefault true;
+        # -F 1: seccomp filter; -r: reload server history on restart.
+        extraFlags = lib.mkDefault [
+          "-F 1"
+          "-r"
+        ];
+        # rtcsync below conflicts with rtcautotrim.
+        enableRTCTrimming = lib.mkDefault false;
+        # Servers are declared in extraConfig.
+        servers = lib.mkDefault [ ];
+        # Deprecated in favour of makestep, which extraConfig sets.
+        initstepslew.enabled = lib.mkDefault false;
+        extraConfig = ''
+          server time.cloudflare.com iburst nts
+          server ntppool1.time.nl iburst nts
+          server nts.netnod.se iburst nts
+          server ptbtime1.ptb.de iburst nts
+          server time.dfm.dk iburst nts
+          server time.cifelli.xyz iburst nts
+
+          minsources 3
+          authselectmode require
+
+          # EF
+          dscp 46
+
+          driftfile /var/lib/chrony/drift
+          dumpdir /var/lib/chrony
+          ntsdumpdir /var/lib/chrony
+
+          leapseclist ${pkgs.tzdata}/share/zoneinfo/leap-seconds.list
+          makestep 1.0 3
+
+          rtconutc
+          rtcsync
+
+          cmdport 0
+
+          noclientlog
+        '';
       };
 
       # systemd creates the bind mount's target root-owned, which would leave
