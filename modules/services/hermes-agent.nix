@@ -271,6 +271,13 @@ delib.module {
             # uv tool and npm -g land. Log the CLIs in there once; see
             # docs/SERVICES.md. Credential stores (.ssh, .config/gh, ...) stay
             # hidden here too, so the agent commits but cannot push.
+            #
+            # No terminal multiplexer: bwrap tears down each command's pid
+            # namespace when it exits, so a tmux or zellij server would die
+            # with the command that started it. Multi-turn work goes through
+            # one-shot runs that resume a saved session instead (`claude -p`
+            # with `--continue`/`--resume`, `codex exec resume`), and the
+            # sessions persist in this HOME.
             terminal.home_mode = "profile";
             plugins.entries.bubblewrap.settings = {
               # `network` shares the host network: the agent clones, installs
@@ -370,10 +377,6 @@ delib.module {
         extraPackages = [
           pkgs.bubblewrap
           pkgs.util-linux
-          # Multi-turn Claude Code / Codex sessions, which the bundled skills
-          # drive through tmux send-keys. claude and codex themselves come from
-          # core on every host.
-          pkgs.tmux
         ];
         # mcp, which mcp-serve needs, is already in the venv; langfuse is not.
         extraPythonPackages = [

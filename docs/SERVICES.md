@@ -516,8 +516,12 @@ DynamicUser's `0700` directory. The Hermes `actual` MCP server is one such clien
   while the real `HOME`'s dot entries are read-only there. Claude Code and Codex (on
   every host via core) keep their logins and sessions in it, so the bundled
   `claude-code` and `codex` skills work: ask Hermes to "have Claude Code add X to
-  /srv/projects/foo", or make it a cron job for unattended work. `tmux` is on its PATH
-  for multi-turn sessions. Log each CLI in once, as the agent, in that HOME:
+  /srv/projects/foo", or make it a cron job for unattended work. Runs are one-shot
+  (`claude -p`, `codex exec`). For multi-turn work, the next run picks up the saved
+  session with `claude -p --continue` / `--resume <id>` or `codex exec resume --last`.
+  The skills' tmux mode does not work here: the sandbox kills every process when its
+  command ends, so a tmux or zellij session would not outlive the command that
+  started it. Log each CLI in once, as the agent, in that HOME:
 
   ```bash
   sudo -u hermes env HOME=/var/lib/hermes/.hermes/home claude auth login   # prints a URL; paste the code back
