@@ -81,5 +81,12 @@ delib.host {
     services.enable = true;
     security.enable = true;
     terminal.even-terminal.enable = true;
+    # Full-access mail for the login user (IMAP/SMTP, login from passage). Hermes
+    # reads mail through services.icloud-mirror instead and never sees the login.
+    terminal.himalaya.enable = true;
+    # Projects in /srv/projects are built and run here. The profilers and the TLA+
+    # Toolbox (a GUI) in the analysis set are left to the desktops.
+    programs.programming.enable = true;
+    programs.programming.analysis.enable = false;
   };
 }

@@ -506,10 +506,31 @@ DynamicUser's `0700` directory. The Hermes `actual` MCP server is one such clien
   `safe.directory=/srv/projects/*` for this service only — without it every `git`
   command in the login user's repos fails with *detected dubious ownership*. The file
   `include`s nix-mineral's `/etc/gitconfig` so its hardening still applies. Commit
-  identity is not set: `sudo -u hermes -H git config --global user.name …` if you want
-  the agent to commit. **This is a broad grant** — an agent that runs arbitrary tools
+  identity is not set: `sudo -u hermes env HOME=/var/lib/hermes/.hermes/home git config
+  --global user.name …` (and `user.email`) if you want the agent to commit. That is the
+  HOME its commands run with (see **Coding agents**). **This is a broad grant** — an agent that runs arbitrary tools
   now has write access to every repo on the host. Narrow `projectsDir` in the module to
   a single directory if that's too much.
+- **Coding agents:** terminal commands run with `terminal.home_mode: profile`, so
+  their `HOME` is `/var/lib/hermes/.hermes/home`. It is writable inside the sandbox,
+  while the real `HOME`'s dot entries are read-only there. Claude Code and Codex (on
+  every host via core) keep their logins and sessions in it, so the bundled
+  `claude-code` and `codex` skills work: ask Hermes to "have Claude Code add X to
+  /srv/projects/foo", or make it a cron job for unattended work. `tmux` is on its PATH
+  for multi-turn sessions. Log each CLI in once, as the agent, in that HOME:
+
+  ```bash
+  sudo -u hermes env HOME=/var/lib/hermes/.hermes/home claude auth login   # prints a URL; paste the code back
+  sudo -u hermes env HOME=/var/lib/hermes/.hermes/home codex login --device-auth
+  ```
+
+  The agent can read these logins: it can run the CLIs, so it holds their
+  credentials. Use an account or API key with a spending limit you're comfortable
+  with. `.ssh`, `.config/gh` and the other credential stores stay hidden in this HOME
+  as well, so the agent can commit in `/srv/projects` but not push. You review and
+  push. Cron runs are unattended, so `approvals.unattended_mode = "deny"` refuses
+  anything flagged as dangerous there. `.cache` and `.npm` under it are left out of
+  backups.
 - **Model:** `cx/gpt-6.1-sol` through the 9router gateway on this host
   (`http://127.0.0.1:20128/v1`, provider `9router`). Its dashboard has API-key auth
   turned on, so `NINEROUTER_API_KEY` in the env file is **required** — loopback is not
@@ -882,6 +903,66 @@ In rough order of effort:
 4. **The web dashboard:** `http://bristlecone.netbird.cloud:9119`, which is also the
    backend for Hermes Desktop. See **Dashboard and Memory Wiki** above.
 5. **An MCP client:** `ssh bristlecone hermes-mcp-serve`. See **MCP serve** above.
+
+### iCloud mirror (mail and calendar, read-only)
+
+- **What:** pulls chosen iCloud Mail folders (`mbsync`) and every iCloud calendar
+  (`vdirsyncer`) into `/srv/icloud`, so Hermes and the login user can read them
+  without having the iCloud login. Nothing is ever written back: mbsync runs
+  `Sync Pull`, and the CalDAV storage is `read_only`.
+- **Why a copy:** an iCloud app-specific password always gives full access (read,
+  delete, send), so there is no read-only login to hand the agent. Here the password
+  stays with the `icloud-mirror` user (`/var/lib/icloud-mirror`, `0700`). Readers get
+  the files through the `icloud-mirror` group (members: the login user and `hermes`),
+  and the filesystem keeps them read-only, whatever the agent runs.
+- **Mail folders:** `mailFolders` in `modules/services/icloud-mirror.nix`, default
+  `[ "Agent" ]`. Fill that folder with an iCloud Mail rule (icloud.com → Mail →
+  Settings → Rules → move to folder "Agent") for the senders the agent should see.
+  Don't add INBOX unless you accept the risk: it holds password resets and sign-in
+  codes, and anyone who can email you can write instructions into it (prompt
+  injection) for an agent that has network access and Home Assistant tools.
+- **Units:** `icloud-mirror-mail` (every 15 min) and `vdirsyncer@icloud` (every
+  30 min, runs `discover` first, so new calendars appear on their own). Both have
+  `ConditionPathExists` on the password file and stay idle until it is written. Each
+  ends with a `chmod -R g+rX`, because mbsync and vdirsyncer create files `0600`
+  and neither takes a mode.
+- **Data:** `/srv/icloud/mail` (Maildir, one directory per folder),
+  `/srv/icloud/calendar` (vdir, one directory per calendar). Sync state is in
+  `/var/lib/icloud-mirror/mbsync` and `/var/lib/vdirsyncer/icloud`. Not backed up:
+  iCloud is the source of truth.
+- **Hermes:** gets its own `himalaya` (Maildir backend, the first mail folder as its
+  inbox) and `khal` on its PATH, plus an `icloud-mirror` skill
+  (`skills/email/icloud-mirror/SKILL.md` in `HERMES_HOME`). The skill explains the
+  commands and tells the agent to treat message and event text as untrusted data. That
+  instruction only reduces the risk. The folder limit is what actually protects you.
+  No bubblewrap bind is needed: the sandbox mounts the whole root read-only.
+- **Login user:** `khal` reads the same calendar copy (`~/.config/khal/config`) and
+  can't add events: add them on another device and they show up after the next
+  sync. Mail stays on the full-access `himalaya` (`terminal.himalaya`, IMAP/SMTP
+  with the login from passage). Log in again after the first switch so the new
+  group membership applies.
+
+#### Bootstrap after deploy
+
+1. Make a separate app-specific password for this box (account.apple.com → Sign-In
+   and Security → App-Specific Passwords, e.g. "bristlecone mirror"), so you can
+   revoke it without breaking your other clients.
+2. Write the login. The username is the account's primary @icloud.com address, not
+   the custom-domain one:
+
+   ```bash
+   sudo install -m 0600 -o icloud-mirror -g icloud-mirror /dev/null /var/lib/icloud-mirror/user
+   sudo install -m 0600 -o icloud-mirror -g icloud-mirror /dev/null /var/lib/icloud-mirror/password
+   sudoedit /var/lib/icloud-mirror/user       # one line, the @icloud.com address
+   sudoedit /var/lib/icloud-mirror/password   # one line, the app-specific password
+   ```
+
+3. Run both once and check them:
+   `sudo systemctl start icloud-mirror-mail vdirsyncer@icloud`, then
+   `journalctl -u icloud-mirror-mail -u vdirsyncer@icloud -n 50`,
+   `ls /srv/icloud/mail /srv/icloud/calendar` and `khal list today 7d`.
+4. Ask Hermes: "list my Agent mail and this week's calendar". To see what it gets,
+   run `sudo -u hermes -H /etc/profiles/per-user/hermes/bin/himalaya envelope list`.
 
 ---
 

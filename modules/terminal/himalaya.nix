@@ -57,7 +57,14 @@ delib.module {
       };
     in
     {
-      home.packages = [ himalaya ];
+      # passage comes with the module: core.workstation installs it everywhere
+      # else, but a server enabling himalaya needs it to store the login, and age
+      # for age-keygen to make the identity.
+      home.packages = [
+        himalaya
+        pkgs.passage
+        pkgs.age
+      ];
 
       xdg.configFile."himalaya/config.toml".source = tomlFormat.generate "himalaya-config.toml" {
         accounts.icloud = {

@@ -68,6 +68,9 @@ delib.module {
       # Actual's self-signed TLS cert, published world-readable by
       # services.actual so clients on this host can trust it.
       actualCert = "/var/lib/actual-cert/cert.pem";
+      # HOME for terminal commands (terminal.home_mode below). Hermes uses it
+      # only when the directory exists, hence the tmpfiles rule.
+      profileHome = "${stateDir}/.hermes/home";
 
       fqdn = "${myconfig.host.name}.netbird.cloud";
       svc = myconfig.services;
@@ -258,6 +261,17 @@ delib.module {
             # (.env, auth.json, state.db) hidden, private /tmp and /proc. The
             # approval rules apply on top, unchanged.
             terminal.backend = "bubblewrap";
+
+            # Commands get HERMES_HOME/home as HOME, read-write inside the
+            # sandbox, instead of the real HOME, whose dot entries the sandbox
+            # makes read-only. That is where Claude Code (~/.claude,
+            # ~/.claude.json) and Codex (~/.codex) keep their logins and
+            # sessions, so the agent can run them for unattended project work
+            # (the bundled claude-code/codex skills), and where pip --user,
+            # uv tool and npm -g land. Log the CLIs in there once; see
+            # docs/SERVICES.md. Credential stores (.ssh, .config/gh, ...) stay
+            # hidden here too, so the agent commits but cannot push.
+            terminal.home_mode = "profile";
             plugins.entries.bubblewrap.settings = {
               # `network` shares the host network: the agent clones, installs
               # and fetches. `workspace` would cut it off.
@@ -356,6 +370,10 @@ delib.module {
         extraPackages = [
           pkgs.bubblewrap
           pkgs.util-linux
+          # Multi-turn Claude Code / Codex sessions, which the bundled skills
+          # drive through tmux send-keys. claude and codex themselves come from
+          # core on every host.
+          pkgs.tmux
         ];
         # mcp, which mcp-serve needs, is already in the venv; langfuse is not.
         extraPythonPackages = [
@@ -497,6 +515,7 @@ delib.module {
       systemd.tmpfiles.rules = [
         "A+ ${projectsDir} - - - - d:group:hermes:rwx,group:hermes:rwx"
         "A+ ${shareDir} - - - - d:group:hermes:r-X,group:hermes:r-X"
+        "d ${profileHome} 0750 hermes hermes -"
       ]
       ++ lib.optional svc.actual.enable "d ${stateDir}/actual-mcp 0700 hermes hermes -";
 
@@ -533,6 +552,9 @@ delib.module {
           "${stateDir}/.hermes/state.db*"
           "${stateDir}/.hermes/response_store.db*"
           "${stateDir}/actual-mcp"
+          # Package and build caches under the commands' HOME.
+          "${profileHome}/.cache"
+          "${profileHome}/.npm"
         ];
       };
     };
