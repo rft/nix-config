@@ -48,7 +48,7 @@ Infrastructure modules that are always active. They have no enable option.
 
 - **Path:** `modules/config/overlays/`
 - **Name:** `overlays`
-- **Description:** Configures nixpkgs overlays for both NixOS and Home Manager. Provides: unstable channel, pins `vscodium`/`claude-code`/`kando` to unstable, `oh-my-pi` from `numtide/llm-agents.nix` (wrapped with bun/node/git/python3 for plugins), `hermes-agent` from the same flake, `actual-mcp` (`packages/actual-mcp`), and nix-vscode-extensions.
+- **Description:** Configures nixpkgs overlays for both NixOS and Home Manager. Provides: unstable channel, pins `vscodium`/`claude-code`/`kando` to unstable, `oh-my-pi` from `numtide/llm-agents.nix` (wrapped with bun/node/git/python3 for plugins), `hermes-agent` from the same flake, `actual-mcp` (`packages/actual-mcp`), nix-vscode-extensions, and a wrapped `passage` that defaults `PASSAGE_DIR` to `~/heartwood` and `PASSAGE_IDENTITIES_FILE` to `~/.ssh/id_ed25519` (the store is encrypted to each host's SSH key). Each default applies only when the variable is unset, the matching `~/.passage` path is absent and the target exists.
 - **Options:** None (always active).
 - **Default behavior:** Always active. Sets `config.allowUnfree = true`.
 - **Dependencies:** Flake inputs (`nixpkgs-unstable`, `nix-vscode-extensions`).
