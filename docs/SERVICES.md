@@ -541,7 +541,9 @@ DynamicUser's `0700` directory. The Hermes `actual` MCP server is one such clien
   exempt. Without it the gateway logs `key_env NINEROUTER_API_KEY is set but the
   variable is empty/unset` and every inference call returns `Missing API key`; mint a
   key in the dashboard at `http://bristlecone.netbird.cloud:20128`. Change the model in
-  `settings.model.default` in `modules/services/hermes-agent.nix`. `/v1/models` needs
+  `settings.model.default` in `modules/services/hermes-agent.nix`. When it fails (a
+  Codex quota 429, say), Hermes falls back to `ds/deepseek-v4-pro` on the same gateway
+  and key (`settings.fallback_providers`). `/v1/models` needs
   no key, so `curl -s http://127.0.0.1:20128/v1/models | jq -r '.data[].id'` still
   lists what 9router offers from bristlecone.
 - **CLI:** `addToSystemPackages` puts the service's own `hermes` on the PATH (it wins

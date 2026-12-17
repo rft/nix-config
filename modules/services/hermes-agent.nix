@@ -325,6 +325,17 @@ delib.module {
               provider = "9router";
               default = "cx/gpt-6.1-sol";
             };
+            # Tried when the primary fails, e.g. a Codex quota 429 (9router
+            # passes it through). Same provider and key, different model: the
+            # main turn's fallback skips only an identical provider+model, and
+            # with one credential a 429 falls back instead of waiting for
+            # rotation. A 9router outage takes both down; nothing here covers that.
+            fallback_providers = [
+              {
+                provider = "9router";
+                model = "ds/deepseek-v4-pro";
+              }
+            ];
             # An interactive `hermes chat` blocks on a full-screen shared-metrics
             # consent prompt until the profile has answered, and a prompt nobody
             # can answer looks like a hang when the agent is reached over sudo.
