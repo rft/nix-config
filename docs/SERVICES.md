@@ -535,6 +535,32 @@ DynamicUser's `0700` directory. The Hermes `actual` MCP server is one such clien
   push. Cron runs are unattended, so `approvals.unattended_mode = "deny"` refuses
   anything flagged as dangerous there. `.cache` and `.npm` under it are left out of
   backups.
+- **Pulling from GitHub:** the agent pulls `rft/coffeetree` (`/srv/projects/coffeetree`)
+  over SSH with a read-only [deploy key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys#deploy-keys).
+  The key lives in `/var/lib/hermes-deploy-keys`, outside any HOME, because the
+  sandbox hides `~/.ssh` even in the profile HOME. The directory is `0750 root:hermes`,
+  so the agent can read the key but not replace it. A `Match localuser hermes` block in
+  the system `ssh_config` points `ssh` at it, and GitHub's host keys are pinned in
+  `/etc/ssh/ssh_known_hosts`, since the sandbox has no known_hosts of its own and nobody
+  to answer the prompt. The module also turns off `programs.ssh.systemd-ssh-proxy`:
+  `ssh` owner-checks every `Include`, and in the sandbox's user namespace the
+  root-owned store file it includes shows as owned by `nobody` (*Bad owner or
+  permissions*). Create the key once after deploy:
+
+  ```bash
+  sudo ssh-keygen -t ed25519 -N '' -C 'hermes@bristlecone coffeetree' \
+    -f /var/lib/hermes-deploy-keys/coffeetree
+  sudo chgrp hermes /var/lib/hermes-deploy-keys/coffeetree
+  sudo chmod 0640 /var/lib/hermes-deploy-keys/coffeetree
+  sudo cat /var/lib/hermes-deploy-keys/coffeetree.pub
+  ```
+
+  Add the public key under the repo's **Settings → Deploy keys** with **Allow write
+  access** unchecked. Check it as the agent with
+  `sudo -u hermes ssh -T git@github.com` (*Hi rft/coffeetree! You've successfully
+  authenticated…*). GitHub ties a deploy key to one repo, so another repo needs its own
+  key plus a `Host` alias in the module's `programs.ssh.extraConfig`. The key is not
+  backed up; generate a new one if it is lost.
 - **Model:** `cx/gpt-6.1-sol` through the 9router gateway on this host
   (`http://127.0.0.1:20128/v1`, provider `9router`). Its dashboard has API-key auth
   turned on, so `NINEROUTER_API_KEY` in the env file is **required** — loopback is not

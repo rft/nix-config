@@ -92,6 +92,10 @@ let
       type = discover
       readonly = True
 
+      # Index in memory: no cache directory to create or have claimed by another user.
+      [sqlite]
+      path = :memory:
+
       [locale]
       local_timezone = ${myconfig.constants.timezone}
       default_timezone = ${myconfig.constants.timezone}
@@ -103,8 +107,7 @@ let
     '';
 
   # Hermes' copies of the two CLIs, on its PATH only. Config paths are baked in
-  # because the bubblewrap sandbox hides HOME's dot entries; khal's cache goes to the
-  # sandbox's scratch dir for the same reason.
+  # because the bubblewrap sandbox hides HOME's dot entries.
   agentTools =
     myconfig:
     pkgs.symlinkJoin {
@@ -118,8 +121,7 @@ let
         wrapProgram $out/bin/himalaya \
           --set HIMALAYA_CONFIG ${readerHimalayaConfig myconfig}
         wrapProgram $out/bin/khal \
-          --add-flags "-c ${khalConfig myconfig}" \
-          --run 'export XDG_CACHE_HOME="''${TMPDIR:-/tmp}"'
+          --add-flags "-c ${khalConfig myconfig}"
       '';
     };
 
