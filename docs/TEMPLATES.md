@@ -19,6 +19,7 @@ development shells. Each template provides a ready-to-use `flake.nix`,
 | `amaranth` | [Amaranth](https://amaranth-lang.org) HDL with yosys and Surfer |
 | `lean`   | [Lean 4](https://lean-lang.org) theorem prover with Lake |
 | `formal` | [TLA+](https://lamport.azurewebsites.net/tla/tla.html) and [Alloy](https://alloytools.org) formal methods |
+| `dafny`  | [Dafny](https://dafny.org) verification-aware programming language |
 
 ## Usage
 
@@ -79,6 +80,12 @@ Sets up Python with uv for dependency management. Dependencies are declared in
 - `.envrc` -- direnv integration
 - `.vscode/settings.json` -- Points VS Code at the devenv venv interpreter (via direnv + explicit fallback)
 - `.gitignore` -- Ignores for devenv, direnv, Python, uv, and Nix artifacts
+
+**Included dev tools:**
+- `crosshair-tool` -- [CrossHair](https://github.com/pschanely/CrossHair)
+  symbolic-execution checker for type hints, asserts, and contracts. Run
+  `crosshair check main.py` to search for counterexamples, or
+  `crosshair watch .` to keep checking as you edit.
 
 **Adding dependencies:**
 
@@ -307,6 +314,29 @@ Both toolchains are Java-based and run on Linux and macOS.
 
 Check a spec with `tlc Spec.tla` (expects a `Spec.cfg` alongside it). Run
 `alloy6` to open the Alloy Analyzer.
+
+### Dafny
+
+Sets up [Dafny](https://dafny.org), a programming language with built-in
+specifications (pre/postconditions, loop invariants) that are proven by the
+Z3 SMT solver as you write code. Verified programs compile to C#, Go, Java,
+JavaScript, Python, or Rust.
+
+**Files:**
+- `flake.nix` -- Flake with devenv integration
+- `devenv.nix` -- Dafny
+- `.envrc` -- direnv integration
+- `.vscode/settings.json` -- Restarts direnv automatically so the devenv toolchain is available to VS Code
+- `.gitignore` -- Ignores for devenv, direnv, Dafny build/translate output, and Nix artifacts
+
+**Included tools:**
+- `dafny` -- Verifier, compiler, and language server (bundles its own Z3 and .NET runtime)
+
+Verify a file with `dafny verify main.dfy`, run it with `dafny run main.dfy`,
+or translate it with `dafny translate py main.dfy`. The VS Code [Dafny
+extension](https://marketplace.visualstudio.com/items?itemName=dafny-lang.ide-vscode)
+downloads its own Dafny by default; point it at the devenv copy in its
+settings if you want the versions to match.
 
 ---
 

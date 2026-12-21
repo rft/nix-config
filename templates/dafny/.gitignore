@@ -1,0 +1,21 @@
+# Devenv
+.devenv*
+devenv.local.nix
+
+# Direnv
+.direnv
+
+# Dafny build and translate output
+*.dll
+*.pdb
+*.deps.json
+*.runtimeconfig.json
+*-cs/
+*-go/
+*-java/
+*-js/
+*-py/
+*-rs/
+
+# Nix
+result

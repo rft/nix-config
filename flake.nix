@@ -221,6 +221,10 @@
           path = ./templates/formal;
           description = "Formal methods environment with TLA+ and Alloy";
         };
+        dafny = {
+          path = ./templates/dafny;
+          description = "Dafny verification-aware programming environment";
+        };
       };
 
       packages.x86_64-linux.installer-iso =

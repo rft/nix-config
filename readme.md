@@ -70,7 +70,7 @@ shown here in zellij inside Windows Terminal.
 - [Keybindings](docs/KEYBINDINGS.md) -- shared editor shortcuts, editor-specific actions, and the complete configured Niri keymap
 - [Setup Guide](docs/SETUP.md) -- directory structure, rebuilding, adding hosts/modules
 - [Services Reference](docs/SERVICES.md) -- self-hosted services on bristlecone, ports, recovery procedures
-- [Templates](docs/TEMPLATES.md) -- devenv project templates for Python, Rust, Node, Lean, TLA+/Alloy, etc.
+- [Templates](docs/TEMPLATES.md) -- devenv project templates for Python, Rust, Node, Lean, TLA+/Alloy, Dafny, etc.
 - [VPS Guide](docs/VPS.md) -- installing and deploying juniper with nixos-anywhere and deploy-rs
 
 ---
@@ -168,7 +168,7 @@ nix flake init -t github:rft/nix-config#python
 ```
 
 Available: `python`, `python-cad`, `python-electronics`, `python-datascience`,
-`rust`, `node`, `gleam`, `haskell`, `amaranth`, `lean`, `formal`.
+`rust`, `node`, `gleam`, `haskell`, `amaranth`, `lean`, `formal`, `dafny`.
 
 ---
 
