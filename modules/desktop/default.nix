@@ -22,6 +22,8 @@ delib.module {
     environment.systemPackages = [
       inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.netbird-ui
+      # Desktop app over the same ~/.hermes as the `hermes` CLI from core.
+      pkgs.hermes-desktop
     ];
 
     # Espanso's NixOS module adds the cap_dac_override wrapper that the

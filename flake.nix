@@ -29,8 +29,9 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Source of pkgs.oh-my-pi and pkgs.hermes-agent (modules/config/overlays/). Keeps its
-    # own nixpkgs pin so cache.numtide.com hits — do not add a follows.
+    # Source of pkgs.oh-my-pi, pkgs.hermes-agent and pkgs.hermes-desktop
+    # (modules/config/overlays/). Keeps its own nixpkgs pin so
+    # cache.numtide.com hits — do not add a follows.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     # NixOS module for the always-on Hermes gateway (modules/services/hermes-agent.nix).

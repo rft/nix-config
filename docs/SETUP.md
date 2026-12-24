@@ -56,7 +56,7 @@ extensions apply (host types: `desktop`, `server`, `wsl`, `installer`, `darwin`)
 Both Darwin hosts get the shared Homebrew casks from `modules/config/darwin.nix`:
 discord, spotify, obs, calibre, anki, audacity, blender, krita, reaper,
 rustdesk, tinycast, shortcat, linearmouse, orion, karabiner-elements, iina,
-plover, utm, espanso, obsidian, claude, chatgpt, vorssaint. App Store:
+plover, utm, espanso, obsidian, claude, chatgpt, hermes-desktop, vorssaint. App Store:
 ProDrafts, Bitwarden, uBlock Origin Lite, Save to Raindrop.io,
 SingleFile for Safari, Kagi for Safari, Userscripts, Kitty Progress Bar, and
 Hover for Safari.
@@ -835,7 +835,7 @@ to a new NixOS release means changing those three. Most other inputs follow
 | denix | Module/host framework |
 | noctalia | Noctalia shell (desktop shell) |
 | nixcats-nvim | Custom Neovim config (follows nixpkgs-unstable) |
-| llm-agents | oh-my-pi (`omp`) and hermes-agent package source (upstream nixpkgs pin, cache.numtide.com) |
+| llm-agents | oh-my-pi (`omp`), hermes-agent and hermes-desktop package source (upstream nixpkgs pin, cache.numtide.com) |
 | hermes-agent | Upstream Hermes Agent flake: NixOS module and package for the bristlecone gateway (tracks `main`, own nixpkgs pin) |
 | hermes-official-plugins | Nous Research's official Hermes plugins (`flake = false`); source of the gateway's Home Assistant plugin |
 | nix-vscode-extensions | VSCode marketplace extensions |

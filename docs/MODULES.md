@@ -48,7 +48,7 @@ Infrastructure modules that are always active. They have no enable option.
 
 - **Path:** `modules/config/overlays/`
 - **Name:** `overlays`
-- **Description:** Configures nixpkgs overlays for both NixOS and Home Manager. Provides: unstable channel, pins `vscodium`/`claude-code`/`kando` to unstable, `oh-my-pi` from `numtide/llm-agents.nix` (wrapped with bun/node/git/python3 for plugins), `hermes-agent` from the same flake, `actual-mcp` (`packages/actual-mcp`), nix-vscode-extensions, and a wrapped `passage` that defaults `PASSAGE_DIR` to `~/heartwood` and `PASSAGE_IDENTITIES_FILE` to `~/.ssh/id_ed25519` (the store is encrypted to each host's SSH key). Each default applies only when the variable is unset, the matching `~/.passage` path is absent and the target exists.
+- **Description:** Configures nixpkgs overlays for both NixOS and Home Manager. Provides: unstable channel, pins `vscodium`/`claude-code`/`kando` to unstable, `oh-my-pi` from `numtide/llm-agents.nix` (wrapped with bun/node/git/python3 for plugins), `hermes-agent` and `hermes-desktop` from the same flake, `actual-mcp` (`packages/actual-mcp`), nix-vscode-extensions, and a wrapped `passage` that defaults `PASSAGE_DIR` to `~/heartwood` and `PASSAGE_IDENTITIES_FILE` to `~/.ssh/id_ed25519` (the store is encrypted to each host's SSH key). Each default applies only when the variable is unset, the matching `~/.passage` path is absent and the target exists.
 - **Options:** None (always active).
 - **Default behavior:** Always active. Sets `config.allowUnfree = true`.
 - **Dependencies:** Flake inputs (`nixpkgs-unstable`, `nix-vscode-extensions`).
@@ -106,7 +106,7 @@ Desktop environment modules. The top-level `desktop` module gates all sub-module
 - **Path:** `modules/desktop/default.nix`
 - **Name:** `desktop`
 - **Enable option:** `myconfig.desktop.enable` (default: `false`)
-- **Description:** Imports and enables Noctalia shell (both NixOS service and HM program). Sets Noctalia to a custom "Titanium" palette built from `lib/titanium-palette.nix` (shared with nvim, yazi, zellij and oh-my-pi).
+- **Description:** Imports and enables Noctalia shell (both NixOS service and HM program). Sets Noctalia to a custom "Titanium" palette built from `lib/titanium-palette.nix` (shared with nvim, yazi, zellij and oh-my-pi). On NixOS also installs `netbird-ui` and Hermes Desktop (`hermes-desktop`, Nous Research's Electron app over the same `~/.hermes` as the `hermes` CLI).
 - **Default behavior:** Disabled by default. Enabled in desktop-type hosts via `myconfig.desktop.enable = true`.
 - **Dependencies:** `noctalia` flake input.
 
@@ -250,7 +250,7 @@ GUI applications installed at the NixOS level. Gated by `applications.enable`.
 - **Name:** `applications.gaming`
 - **Enable option:** `myconfig.applications.gaming.enable` (default: `false`)
 - **Description:** Gaming stack. NixOS: Steam (with extest, protontricks, Proton-GE), gamescope, gamemode, heroic, lutris, mangohud, prismlauncher, protonup-qt. Darwin: Steam via Homebrew cask.
-- **Default behavior:** Does NOT auto-enable with `applications`. Must be explicitly enabled per-host (currently enabled on none).
+- **Default behavior:** Does NOT auto-enable with `applications`. Must be explicitly enabled per-host (currently maple, lemon and pineapple).
 - **Dependencies:** None (no auto-enable from parent).
 
 ---

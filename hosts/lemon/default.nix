@@ -105,6 +105,7 @@ delib.host {
     constants.username = "astro";
 
     applications.enable = true;
+    applications.gaming.enable = true;
     desktop.omniwm.enable = true;
     programs.programming.enable = true;
     programs.programming.cloud.enable = true;

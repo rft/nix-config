@@ -52,6 +52,9 @@ delib.module {
           "obsidian"
           "claude"
           "chatgpt"
+          # Official Nous Research build (hermes-assets.nousresearch.com). On NixOS
+          # the desktop module installs pkgs.hermes-desktop instead.
+          "hermes-desktop"
           "vorssaint"
         ];
         masApps = {
