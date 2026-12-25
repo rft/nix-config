@@ -26,8 +26,13 @@
       url = "github:rft/nixcat-nvim";
       # nixcat-nvim is developed against unstable (its plugins may not exist
       # in the stable channel yet), so don't pin it to the stable nixpkgs.
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.nixpkgs.follows = "nixpkgs-nvim";
     };
+    # Unstable as of 5619638 (neovim 0.12.7). Neovim 0.13 renamed nvim.desktop
+    # to org.neovim.nvim.desktop, which breaks nixCats' wrapper. Switch the
+    # follows above back to nixpkgs-unstable and drop this input once
+    # BirdeeHub/nixCats-nvim#417 is merged and nixcat-nvim picks it up.
+    nixpkgs-nvim.url = "github:nixos/nixpkgs/a349d4b3ce421fa2a68b233bf13609665ebf0884";
 
     # Source of pkgs.oh-my-pi, pkgs.hermes-agent and pkgs.hermes-desktop
     # (modules/config/overlays/). Keeps its own nixpkgs pin so
