@@ -235,6 +235,16 @@ GUI applications installed at the NixOS level. Gated by `applications.enable`.
 - **Default behavior:** Auto-enables when `myconfig.applications.enable` is true. Can be explicitly disabled per-host.
 - **Dependencies:** `applications`.
 
+### applications.learnharness
+
+- **Path:** `modules/applications/learnharness.nix` (package: `packages/learnharness`, overlay `modules/config/overlays/learnharness.nix`)
+- **Name:** `applications.learnharness`
+- **Enable option:** `myconfig.applications.learnharness.enable` (default: `false`)
+- **Description:** [LearnHarness](https://github.com/amosblomqvist/learnharness), an agent harness for learning, repackaged from upstream releases (AppImage on NixOS, signed `.app` on Darwin). Its in-app updater is inert; bump the version in the package.
+- **9router:** On NixOS the launcher exports `CUSTOM_OPENAI_API_KEY` from passage entry `ai/9router`, a 9router API key. Add that entry before first use. If it is missing, the variable stays unset. The endpoint URL can't be set from outside the app, so set it once under Settings → Providers → + Add a provider → Custom endpoint: `http://bristlecone.netbird.cloud:20128/v1`, **API key** mode, key field blank. On Darwin, paste the key into that form instead (a Dock launch runs no wrapper).
+- **Default behavior:** Auto-enables when `myconfig.applications.enable` is true. Can be explicitly disabled per-host.
+- **Dependencies:** `applications`; the 9router endpoint needs `services.ai-gateway` on bristlecone and NetBird.
+
 ### applications.archiving
 
 - **Path:** `modules/applications/archiving.nix`

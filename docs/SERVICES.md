@@ -470,7 +470,7 @@ DynamicUser's `0700` directory. The Hermes `actual` MCP server is one such clien
 
 - **What:** Shared AI gateway, so provider logins, OAuth refresh, and quota tracking
   live in one place. Agents on the other hosts point their Anthropic/OpenAI base URLs
-  at it over Netbird.
+  at it over Netbird (e.g. LearnHarness, `applications.learnharness`).
 - **Port:** 20128, opened only on the Netbird interface (`wt0`). The dashboard login
   defaults to `123456` and `/v1` needs no API key until one is required in the
   dashboard, so keep it off the LAN.
