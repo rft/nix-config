@@ -826,6 +826,22 @@
         "type": "github"
       }
     },
+    "ponytail-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797270297,
+        "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
+        "owner": "dietrichgebert",
+        "repo": "ponytail",
+        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+        "type": "github"
+      },
+      "original": {
+        "owner": "dietrichgebert",
+        "repo": "ponytail",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -843,6 +859,22 @@
       "original": {
         "owner": "cachix",
         "repo": "git-hooks.nix",
+        "type": "github"
+      }
+    },
+    "pstack-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798142980,
+        "narHash": "sha256-jXJB5oQfoTMr9ZzQRgOWAIi7Q7gq0ykFrUrEU6q2qhg=",
+        "owner": "backnotprop",
+        "repo": "pstack",
+        "rev": "8b6f0a1f7f2bb11009816b76701f03ed5ebb56c7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "backnotprop",
+        "repo": "pstack",
         "type": "github"
       }
     },
@@ -916,7 +948,26 @@
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
-        "paneru": "paneru"
+        "paneru": "paneru",
+        "ponytail-skills": "ponytail-skills",
+        "pstack-skills": "pstack-skills",
+        "sem-skills": "sem-skills"
+      }
+    },
+    "sem-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782123536,
+        "narHash": "sha256-2UJmKiwl6RsbUO2A5+F6qNGxQmBfZgDgMMQAWBg+uXE=",
+        "owner": "SemyonSinchenko",
+        "repo": "sem-skills",
+        "rev": "ae17763c0d3c931b29353b0c99e807408069d914",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SemyonSinchenko",
+        "repo": "sem-skills",
+        "type": "github"
       }
     },
     "systems": {

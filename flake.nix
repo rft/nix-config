@@ -57,6 +57,20 @@
       flake = false;
     };
 
+    # More agent skills linked by modules/programming/agent-skills.nix.
+    ponytail-skills = {
+      url = "github:dietrichgebert/ponytail";
+      flake = false;
+    };
+    pstack-skills = {
+      url = "github:backnotprop/pstack";
+      flake = false;
+    };
+    sem-skills = {
+      url = "github:SemyonSinchenko/sem-skills";
+      flake = false;
+    };
+
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs.nixpkgs.follows = "nixpkgs";

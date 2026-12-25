@@ -313,7 +313,7 @@ Development tools. Gated by `programs.programming.enable`.
 - **Path:** `modules/programming/agent-skills.nix`
 - **Name:** `programs.programming.agent-skills`
 - **Enable option:** `myconfig.programs.programming.agent-skills.enable` (default: `false`)
-- **Description:** Links Matt Pocock's agent skills (flake input `mattpocock-skills`, the list from upstream's `.claude-plugin/plugin.json`) per skill into `~/.agents/skills` (Codex, OpenCode, oh-my-pi) and `~/.claude/skills` (Claude Code), via home-manager. Updated by the weekly `flake.lock` PR. Don't also install the `mattpocock-skills` Claude Code plugin, or each skill appears twice.
+- **Description:** Links agent skills per skill into `~/.agents/skills` (Codex, OpenCode, oh-my-pi) and `~/.claude/skills` (Claude Code), via home-manager. Sources (flake inputs, updated by the weekly `flake.lock` PR): Matt Pocock's skills (`mattpocock-skills`, the list from upstream's `.claude-plugin/plugin.json`), ponytail (`ponytail-skills`, skills only, not its hooks), pstack (`pstack-skills`, backnotprop's port, minus `tdd` and `teach`, which clash with Matt's) and `sem-skills` (`guideme`). Skill names must be unique across sources; an assertion fails the build otherwise. Don't also install these repos as Claude Code plugins, or each skill appears twice.
 - **Default behavior:** Auto-enables when `myconfig.programs.programming.enable` is true.
 - **Dependencies:** `programs.programming`.
 
