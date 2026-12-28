@@ -245,6 +245,10 @@
           path = ./templates/dafny;
           description = "Dafny verification-aware programming environment";
         };
+        verus = {
+          path = ./templates/verus;
+          description = "Verus verified Rust development environment with devenv";
+        };
       };
 
       packages.x86_64-linux.installer-iso =

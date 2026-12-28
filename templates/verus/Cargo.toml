@@ -1,0 +1,15 @@
+[package]
+name = "verus-project"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Must match the Verus release in verus.nix.
+vstd = "=0.0.0-2026-12-27-0304"
+
+[package.metadata.verus]
+verify = true
+
+[lints.rust]
+# Verus sets `verus_only` while verifying; use it to guard ghost-only imports.
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(verus_only)'] }

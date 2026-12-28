@@ -20,6 +20,7 @@ development shells. Each template provides a ready-to-use `flake.nix`,
 | `lean`   | [Lean 4](https://lean-lang.org) theorem prover with Lake |
 | `formal` | [TLA+](https://lamport.azurewebsites.net/tla/tla.html) and [Alloy](https://alloytools.org) formal methods |
 | `dafny`  | [Dafny](https://dafny.org) verification-aware programming language |
+| `verus`  | [Verus](https://github.com/verus-lang/verus) verified Rust, with its pinned toolchain |
 
 ## Usage
 
@@ -337,6 +338,35 @@ or translate it with `dafny translate py main.dfy`. The VS Code [Dafny
 extension](https://marketplace.visualstudio.com/items?itemName=dafny-lang.ide-vscode)
 downloads its own Dafny by default; point it at the devenv copy in its
 settings if you want the versions to match.
+
+### Verus
+
+Sets up [Verus](https://github.com/verus-lang/verus), which proves Rust code
+against specifications (`requires`, `ensures`, loop invariants) using the Z3 SMT
+solver. For ordinary Rust projects use the `rust` template: this one is pinned
+to the exact compiler version Verus was built with.
+
+**Files:**
+- `flake.nix` -- Flake with devenv integration
+- `devenv.nix` -- Pinned Rust toolchain + Verus
+- `verus.nix` -- Packages the official prebuilt Verus release
+- `Cargo.toml`, `src/main.rs` -- Starter crate with a verified function
+- `.envrc` -- direnv integration
+- `.vscode/settings.json` -- Restarts direnv automatically so the devenv toolchain is available to VS Code
+- `.gitignore` -- Ignores for devenv, direnv, Rust, and Nix artifacts
+
+**Included tools:**
+- `cargo verus` -- Verifies and builds Cargo projects
+- `verus` -- Verifies single files (bundles its own Z3)
+- `cargo`, `rustc`, `clippy`, `rustfmt`, `rust-analyzer`
+
+Check the proofs with `cargo verus verify`, or verify and compile with
+`cargo verus build`. Plain `cargo build` and `cargo run` also work, but skip
+verification.
+
+To update Verus, change these together: the version and hashes in `verus.nix`,
+the Rust version in `devenv.nix` (listed in the release's `version.json`), and
+the `vstd` version in `Cargo.toml` (listed by `cargo verus toolchain list`).
 
 ---
 
