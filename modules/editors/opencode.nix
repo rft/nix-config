@@ -75,6 +75,8 @@ delib.module {
         package = "@opencode/ai/providers/openai-compatible/responses";
         settings.baseURL = "http://bristlecone.netbird.cloud:20128/v1";
         models = {
+          # Codex window; the gateway reports the 1.05M API one for this model.
+          "cx/gpt-6.3-astra" = mkModel "GPT-6.3 Astra" 272000;
           "cx/gpt-6.1-sol" = mkModel "GPT-6.1 Sol" 272000 // {
             settings.reasoningEffort = "high";
           };

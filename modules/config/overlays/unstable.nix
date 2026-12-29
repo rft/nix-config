@@ -18,7 +18,6 @@ delib.overlayModule {
         docker-client
         lima
         handy
-        _9router
         herdr
         himalaya
         opencode
