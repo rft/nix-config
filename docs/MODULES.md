@@ -396,6 +396,15 @@ Shell and terminal emulator configuration. Enabled by default (`singleEnableOpti
 - **Default behavior:** Enabled on workstations; off on servers and the installer ISO.
 - **Dependencies:** `passage` store entries `email/icloud` (app-specific password) and `email/icloud-user` (login address). The module installs `passage` and `age` itself, so it also works on hosts without `core.workstation` (bristlecone enables it explicitly).
 
+### terminal.oh-my-pi
+
+- **Path:** `modules/terminal/oh-my-pi.nix`
+- **Name:** `terminal.oh-my-pi`
+- **Enable option:** `myconfig.terminal.oh-my-pi.enable` (default: follows `core.workstation`)
+- **Description:** Points oh-my-pi (`omp`, installed by `core`) at the shared 9router gateway. Links `~/.omp/agent/models.yml` with a `9router` provider that discovers its models from the gateway and reads its API key with `passage show ai/9router`. Creates `~/.omp/agent/config.yml` (default model `9router/cx/gpt-6.1-sol:high`, titanium theme) only if it doesn't exist, because omp writes to it at runtime. On a host that already has one, pick the model in omp or set `modelRoles.default` by hand.
+- **Default behavior:** Enabled on workstations; off on servers and the installer ISO.
+- **Dependencies:** `passage` entry `ai/9router`; `services.ai-gateway` on bristlecone and NetBird.
+
 ### terminal.even-terminal
 
 - **Path:** `modules/terminal/even-terminal.nix`
@@ -500,9 +509,9 @@ published Neovim revision rather than the local checkout.
 - **Path:** `modules/editors/opencode.nix`
 - **Name:** `editors.opencode`
 - **Enable option:** `myconfig.editors.opencode.enable` (default: `true`)
-- **Description:** Installs OpenCode 2 (`pkgs.opencode`, pinned to nixpkgs-unstable in `modules/config/overlays/unstable.nix`) through Home Manager on NixOS and Darwin. Writes the global v2 config (`~/.config/opencode/opencode.json`) with a provider policy that disables the built-in OpenCode provider; other authenticated providers remain available. (pineapple's llama.cpp server is reserved for Karakeep and is not wired in.)
+- **Description:** Installs OpenCode 2 (`pkgs.opencode`, pinned to nixpkgs-unstable in `modules/config/overlays/unstable.nix`) through Home Manager on NixOS and Darwin. Writes the global v2 config (`~/.config/opencode/opencode.json`) with a provider policy that disables the built-in OpenCode provider; other authenticated providers remain available. Adds the shared 9router gateway as provider `9router` and makes `9router/cx/gpt-6.1-sol` (high effort) the default model; a wrapper exports `NINEROUTER_API_KEY` from `passage` entry `ai/9router`. Models are listed by hand in the module, because opencode 2.5.1 doesn't discover them. The background server keeps the environment it started with, so run `opencode service restart` after changing the key. (pineapple's llama.cpp server is reserved for Karakeep and is not wired in.)
 - **Default behavior:** Auto-enables when `myconfig.editors.enable` is true. To disable on a specific host, set `myconfig.editors.opencode.enable = false`.
-- **Dependencies:** `editors`.
+- **Dependencies:** `editors`; `passage` entry `ai/9router`; `services.ai-gateway` on bristlecone and NetBird.
 
 ---
 
